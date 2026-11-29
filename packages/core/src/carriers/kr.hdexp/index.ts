@@ -10,6 +10,7 @@ import { rootLogger } from "../../logger";
 import { InternalError, NotFoundError } from "../../core/errors";
 import { DateTime } from "luxon";
 import { type CarrierUpstreamFetcher } from "../../carrier-upstream-fetcher/CarrierUpstreamFetcher";
+import { zodIssuesForLog } from "../../zodIssuesForLog";
 import {
   HapdongExpressTrackingInfoResponseSchema,
   type HapdongExpressScan,
@@ -67,8 +68,7 @@ class HapdongExpressTrackScraper {
       );
     if (!safeParseResult.success) {
       this.logger.warn("traceResponseJson parse failed", {
-        error: safeParseResult.error,
-        traceResponseJson,
+        issues: zodIssuesForLog(safeParseResult.error),
       });
       throw new InternalError("Unexpected response");
     }
