@@ -20,6 +20,8 @@
 
 `main`에 푸시하거나 PR을 올리면 GitHub Actions가 테스트 뒤 `ghcr.io/jammering/delivery-tracker:sha-<커밋 7자리>`로 올립니다. `main`은 `:main` 태그도 붙습니다. akify-be는 `sha-` 태그를 고정해서 씁니다.
 
+이미지는 공개로 둡니다(운영 서버가 로그인 없이 받습니다). `.dockerignore`로 `.git`을 빼고 checkout이 토큰을 남기지 않게 해서, 저장소 기록과 빌드 토큰이 이미지에 들어가지 않습니다.
+
 서버는 `4000` 포트에서 GraphQL을 받습니다.
 
 ```sh
