@@ -4,6 +4,7 @@ import { type CarrierRegistry } from "./CarrierRegistry";
 import { type Carrier } from "../core/interfaces";
 import { CarrierUpstreamFetcher } from "../carrier-upstream-fetcher";
 import { CJLogistics } from "../carriers/kr.cjlogistics";
+import { CUPost } from "../carriers/kr.cupost";
 import { Chunilps } from "../carriers/kr.chunilps";
 import { CarrierAlias } from "../CarrierAlias";
 import { CVSnet } from "../carriers/kr.cvsnet";
@@ -62,7 +63,7 @@ class DefaultCarrierRegistry implements CarrierRegistry {
     await this.register(new ActcoreOceanInbound());
     await this.register(new CJLogistics());
     await this.register(new CoupangLogisticsServices());
-    await this.register(new CarrierAlias("kr.cupost", new CJLogistics()));
+    await this.register(new CUPost());
     await this.register(new Chunilps());
     await this.register(new CVSnet());
     await this.register(new Cway());
