@@ -22,9 +22,12 @@ const server = new ApolloServer({
   formatError: (formattedError, error) => {
     const extensions = formattedError.extensions ?? {};
     switch (extensions.code) {
-      case "INTERNAL":
+      // Keep the carrier's answer so that clients can tell a wrong or
+      // not-yet-registered tracking number from a broken carrier scraper.
       case "BAD_REQUEST":
       case "NOT_FOUND":
+        break;
+      case "INTERNAL":
       case ApolloServerErrorCode.INTERNAL_SERVER_ERROR:
         extensions.code = "INTERNAL";
         break;
