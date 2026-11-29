@@ -13,6 +13,7 @@ import { Sagawa } from "../carriers/jp.sagawa";
 import { Yamato } from "../carriers/jp.yamato";
 import { Daesin } from "../carriers/kr.daesin";
 import { Hanjin } from "../carriers/kr.hanjin";
+import { HapdongExpress } from "../carriers/kr.hdexp";
 import { KoreaPost } from "../carriers/kr.epost";
 import { KoreaPostEMS } from "../carriers/kr.epost.ems";
 import { HonamLogis } from "../carriers/kr.honamlogis";
@@ -72,6 +73,7 @@ class DefaultCarrierRegistry implements CarrierRegistry {
     await this.register(new GoodsToLuck());
     await this.register(new Homepick());
     await this.register(new Hanjin());
+    await this.register(new HapdongExpress());
     await this.register(new HonamLogis());
     await this.register(new IlyangLogis());
     await this.register(new KyungdongExpress());
